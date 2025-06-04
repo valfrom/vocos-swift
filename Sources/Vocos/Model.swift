@@ -257,12 +257,12 @@ public class Vocos: Module {
 // pre-trained models
 
 public extension Vocos {
-    static func fromPretrained(repoId: String) async throws -> Vocos {
+    static func fromPretrained(repoId: String, verify: Bool = true) async throws -> Vocos {
         let modelDirectoryURL = try await Hub.snapshot(from: repoId, matching: ["*.safetensors", "*.json"])
-        return try fromPretrained(modelDirectoryURL: modelDirectoryURL)
+        return try fromPretrained(modelDirectoryURL: modelDirectoryURL, verify: verify)
     }
     
-    static func fromPretrained(modelDirectoryURL: URL) throws -> Vocos {
+    static func fromPretrained(modelDirectoryURL: URL, verify: Bool = true) throws -> Vocos {
         let modelURL = modelDirectoryURL.appendingPathComponent("model.safetensors")
         var modelWeights = try loadArrays(url: modelURL)
         
@@ -283,7 +283,7 @@ public extension Vocos {
             weights[key] = value
         }
         let parameters = ModuleParameters.unflattened(weights)
-        try vocos.update(parameters: parameters, verify: [.all])
+        try vocos.update(parameters: parameters, verify: [verify ? .all : .none])
         
         return vocos
     }
