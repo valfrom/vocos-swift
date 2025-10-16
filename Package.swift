@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/valfrom/mlx-swift.git", branch: "eval-pause"),
-        .package(url: "https://github.com/huggingface/swift-transformers", from: "0.1.13"),
+        .package(url: "https://github.com/huggingface/swift-transformers", from: "1.0.0"),
     ],
     targets: [
         .target(
