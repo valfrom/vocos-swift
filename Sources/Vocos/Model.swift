@@ -51,8 +51,8 @@ class MelSpectrogramFeatures: Module {
 
     func logMelSpectrogram(audio: MLXArray, nMels: Int = 100, nFFT: Int = 1024, hopLength: Int = 256, filterbank: MLXArray) -> MLXArray {
         let freqs = stft(x: audio, window: hanning(nFFT), nperseg: nFFT, noverlap: hopLength)
-        let magnitudes = freqs[0 ..< freqs.shape[0] - 1].abs()
-        let melSpec = MLX.matmul(magnitudes, filterbank.T)
+        let magnitudes = freqs[0..., 0 ..< filterbank.shape[0]].abs()
+        let melSpec = MLX.matmul(magnitudes, filterbank)
         let logSpec = MLX.maximum(melSpec, 1e-5).log()
         return MLX.expandedDimensions(logSpec, axis: 0)
     }
