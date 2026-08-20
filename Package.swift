@@ -12,7 +12,7 @@ let package = Package(
             targets: ["Vocos"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/valfrom/mlx-swift.git", branch: "eval-pause"),
+        .package(url: "https://github.com/valfrom/mlx-swift.git", branch: "ios16-compat"),
         .package(url: "https://github.com/huggingface/swift-transformers", from: "1.0.0"),
     ],
     targets: [
